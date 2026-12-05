@@ -1267,7 +1267,6 @@ class Reader(ABC):
         if np.any(np.diff(nums) < 0):
             LOG.error("Cannot perform timestamp correction. Scanline number does not increase monotonically.")
             results["fail_reason"] = "Scanline number jumps backwards"
-            # return results
             raise TimestampMismatch("Scanline number jumps backwards")
 
         # Convert time to milliseconds since 1970-01-01
